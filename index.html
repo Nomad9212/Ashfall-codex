@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Ashfall Codex</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="no-referrer"><title>Ashfall Codex</title>
 <style>
 :root{--bg:#101417;--panel:#192024;--line:#364044;--text:#e8e5de;--muted:#a9b2b1;--accent:#c4ab78;--red:#e8a49c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}header{padding:24px max(16px,4vw);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}h1,h2,h3,p{margin:0 0 10px}h1{font: bold 30px Georgia,serif;letter-spacing:3px;color:var(--accent)}small,.muted{color:var(--muted)}button,input,select,textarea{font:inherit;color:inherit;background:#111719;border:1px solid var(--line);border-radius:5px;padding:10px;min-width:0}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--accent)}button.primary{color:#161b1d;background:var(--accent);font-weight:bold}button.danger{color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}main{max-width:1500px;margin:auto;padding:20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px}aside,section.panel,article{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}aside{align-self:start}nav{display:grid;gap:5px}nav button{text-align:left}nav button.active{border-color:var(--accent);color:var(--accent)}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.bar input{flex:1 1 200px}.bar select{flex:1 1 120px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}.stat{border:1px solid var(--line);border-radius:6px;padding:10px}.stat strong{display:block;font-size:22px;color:var(--accent)}.records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}article{padding:13px;overflow-wrap:anywhere}article h3{font-size:18px;margin-top:7px}.pill{display:inline-block;font-size:12px;border:1px solid var(--line);padding:2px 7px;border-radius:12px;color:var(--accent);margin-right:4px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}label{display:grid;gap:5px;margin:10px 0;color:var(--muted)}label input,label select,label textarea{width:100%;color:var(--text)}textarea{min-height:100px;resize:vertical}dialog{width:min(740px,94vw);max-height:90vh;background:var(--panel);border:1px solid var(--accent);color:var(--text);border-radius:8px;padding:20px}dialog::backdrop{background:#000b}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{border-left:3px solid var(--accent);padding:8px 12px;color:var(--muted);margin-bottom:14px}.pre{white-space:pre-wrap;overflow-wrap:anywhere}.rel{display:block;margin:6px 0}footer{padding:15px;text-align:center;color:var(--muted)}[hidden]{display:none!important}@media(max-width:720px){main{grid-template-columns:1fr;padding:10px}nav{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:16px}.two{grid-template-columns:1fr}.stat{font-size:12px}}
 
@@ -240,11 +240,11 @@ html.book-reading{overflow:hidden}
 #updateWarnings{white-space:pre-wrap}
 #conflictList{max-height:20vh;overflow:auto}
 </style></head><body>
-<header><div><small>CREATOR EDITION · v0.8.8</small><h1>ASHFALL CODEX</h1><p class="muted">The living archive of the Ashen Continent</p></div><div class="actions"><button id="new" class="primary">+ New record</button><button id="artLibrary">Illustration library</button><button id="export">Export lore backup</button><button id="recoveryExport">Export last pre-update backup</button><button id="import">Import lore / backup</button><button id="foundryInbox">Review Foundry transfer</button><button id="loreInbox">Lore pack inbox</button><a href="../ashfall-mercenary-foundry/?v=1.40#codex" class="muted">Mercenary Foundry</a><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+<header><div><small>CREATOR EDITION · v0.9.0</small><h1>ASHFALL CODEX</h1><p class="muted">The living archive of the Ashen Continent</p></div><div class="actions"><button id="new" class="primary">+ New record</button><button id="artLibrary">Illustration library</button><button id="export">Export lore backup</button><button id="recoveryExport">Export last pre-update backup</button><button id="import">Import lore / backup</button><button id="foundryInbox">Review Foundry transfer</button><button id="loreInbox">Lore pack inbox</button><button id="sharedGit" class="primary">Shared Codex</button><a href="../ashfall-mercenary-foundry/?v=1.40#codex" class="muted">Mercenary Foundry</a><input id="file" type="file" accept=".json,application/json" hidden></div></header>
 <main><aside><h2>Collections</h2><nav id="nav"></nav></aside><section class="panel"><div class="notice" id="notice">Local workspace. Records are stored in this browser, not sent to GitHub. Export backups regularly. No encryption, accounts or cross-device sync yet.</div><div class="stats"><div class="stat"><strong id="total">0</strong>Records</div><div class="stat"><strong id="approved">0</strong>Approved canon</div><div class="stat"><strong id="pending">0</strong>Draft / pending</div></div><div class="book-toolbar"><button id="libraryBack" hidden>← Return to shelf</button><button id="coverBack" hidden>← Front cover</button><h2 id="heading" hidden>All records</h2></div><div class="bar"><input id="search" type="search" placeholder="Search title, aliases, lore, sources…" aria-label="Search records"><select id="filter" aria-label="Filter canon status"><option value="">All statuses</option></select><select id="timelineFilter" aria-label="Filter timeline"><option value="">All timelines</option></select></div><p id="feedback" role="status" class="muted"></p><div id="library"><h2 class="library-heading">The Codex Library</h2><p class="library-subtitle">Select a spine to view the cover, then open the volume.</p><section class="reading-desk" aria-label="Reading desk"><h3>Reading desk</h3><div id="resume"></div><p class="muted">Bookmarked entries</p><div id="bookmarks"></div><p id="readingNotice" class="muted" role="status"></p><div class="audio-desk"><label>Optional reading ambience (your own audio file; not uploaded)<input id="ambientFile" type="file" accept="audio/*"></label><audio id="ambient" controls loop preload="none" hidden></audio><button id="ambientClear" hidden>Remove audio</button></div></section><div class="shelf" id="shelf"></div></div><section id="coverPreview" aria-labelledby="coverTitle" hidden><div id="coverDisplay"></div><div class="cover-info"><small id="coverNumber" class="muted"></small><h2 id="coverTitle" tabindex="-1"></h2><p id="coverMotto" class="muted"></p><p id="coverCount" class="muted"></p><button id="openVolume" class="primary">Open volume →</button><p class="muted cover-hint">You can also select the cover itself to open the book.</p></div></section><div id="openBook" hidden><div class="book-page book-left volume-title-page"><small id="titlePageLabel">ASHFALL CODEX</small><div class="title-ornament" aria-hidden="true">✥</div><h2 id="contentsTitle"></h2><p id="titlePageSubtitle"></p><p id="volumeLength" class="muted"></p><button id="deadLetterImport" hidden>Import Dead Letter manuscript (.docx)</button><input id="deadLetterFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><button id="beginReading" class="begin-reading">Begin reading →</button><button id="resumeVolume" hidden>Continue reading</button><div class="title-page-foot">ASHFALL · CREATOR EDITION</div></div><div class="book-page book-right"><small>TABLE OF CONTENTS</small><h2 class="toc-heading">Contents</h2><div id="contents"></div><div class="page-number">CONTENTS</div><section id="searchResults" hidden><h3>Search results</h3><div class="records" id="records"></div></section></div></div></section></main>
 <footer>Ashfall Codex · Local-first prototype · Creator approval required</footer>
-<dialog id="artDialog"><h2>Official illustration library</h2><p class="muted">Import approved images once, then use them on multiple entries or volume covers. Art stays in this browser's separate storage. Export both lore and art backups. No images are uploaded to GitHub.</p><div class="actions"><button id="artAdd" class="primary">Add images</button><button id="artPackImport">Import art pack</button><button id="artPackExport">Export art pack</button><button id="artClose">Close</button></div><input type="file" id="artMulti" accept="image/jpeg,image/png,image/webp" multiple hidden><input type="file" id="artPackFile" accept=".json,application/json" hidden><label>Search artwork<input id="artSearch" type="search" placeholder="Title or caption"></label><p id="artStatus" class="muted" role="status"></p><div id="artGrid" class="art-grid"></div></dialog><dialog id="editor"><form id="form"><h2 id="formTitle">New record</h2><label>Title <input name="title" required maxlength="160"></label><div class="two"><label>Collection<select name="category"></select></label><label>Canon status<select name="status"></select></label></div><div class="two"><label>Timeline<input name="timeline" value="Main" required maxlength="80"></label><label>Visibility<select name="visibility"><option>Restricted</option><option>Creator only</option><option>Public candidate</option></select></label></div><label>Chapter / subsection<input name="chapter" maxlength="120" placeholder="e.g. Cities of the Ashen Continent"></label><fieldset style="margin:12px 0"><legend>Also include in dedicated archives</legend><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveWarden" style="width:18px;height:18px"> Black Warden Archives</label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveReaper" style="width:18px;height:18px"> Ash Reaper Archives</label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveMercenary" style="width:18px;height:18px"> Independent Mercenary Companies</label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveCircuit" style="width:18px;height:18px"> The Circuit Chronicles</label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveDirectory" style="width:18px;height:18px"> The Ashmere Directory</label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveFleet" style="width:18px;height:18px"> The Black Warden Fleet Compendium</label><p class="muted">For Circuit, Directory and Fleet records, use the numbered chapter name in Chapter / subsection.</p><label>Mercenary archive chapter<select name="mercenaryChapter"></select></label><p class="muted">Draft and Non-canon entries appear under Draft company concepts until their status changes. Select archive membership only for appropriate records.</p><label>Black Warden chapter<select name="wardenChapter"></select></label><label>Named personnel subsection<select name="wardenPersonnel"></select></label><p class="muted">Choose a dedicated Warden chapter independently of the main collection. Automatic uses the record category; personnel subsections appear in Named Personnel. Linked volumes share this record and its illustration. No duplicate copies.</p></fieldset><label>Aliases and tags (comma-separated)<input name="tags"></label><div class="two"><label>In-universe date / period<input name="date" placeholder="Year or exact calendar date, if known"></label><label>Source references<input name="sources" placeholder="Book, chapter, page, approved notes"></label></div><label>Summary<textarea name="summary"></textarea></label><label>Full lore / notes<textarea name="body" rows="8"></textarea></label><label>Approved illustration (optional JPEG, PNG or WebP, maximum 250 KB)<input id="artFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="artPreview"></div><button id="artRemove" type="button">Remove illustration</button><label>Illustration caption / source<input name="artCaption" maxlength="300"></label><label>Related records (select multiple if needed)<select name="links" multiple size="5"></select></label><label>Approval / continuity notes<textarea name="notes"></textarea></label><p class="muted">Status and visibility are editorial labels, not security controls. Approved records require at least one source reference.</p><div class="actions"><button type="submit" class="primary">Save record</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
-<dialog id="loreInboxDialog"><h2>Lore pack inbox</h2><p class="muted">Review packs delivered through the Codex repository. This public channel is for explicitly authorized publishable lore only. Creator-only or restricted content requires a private delivery method.</p><p id="loreInboxStatus" role="status" aria-live="polite"></p><div id="loreInboxList"></div><div class="actions"><button id="loreInboxRefresh">Check for packs</button><button id="loreInboxClose">Close</button></div></dialog><dialog id="importDialog"><h2>Review import</h2><p id="importSummary"></p><div id="conflictList" class="pre"></div><p class="muted">Merge adds new records only. Update replaces lore text only for selected, unambiguous matches. Existing record IDs, artwork, visibility and links are retained. Revised approved entries require approval again. Restore replaces your entire local archive.</p><section id="updateReview" hidden><h3>Review existing records</h3><p class="muted">Nothing is selected automatically. Compare old and incoming text, then choose what to update. A recovery copy is saved before any update.</p><div class="actions"><button id="selectLonger">Select longer replacements</button><button id="clearUpdates">Clear selection</button></div><p id="updateCount" role="status"></p><div id="updateList"></div><p id="updateWarnings" class="muted"></p></section><div class="actions"><button id="merge" class="primary">Merge new records</button><button id="applyUpdates" disabled>Update selected records</button><button id="report">Export review report</button><button id="restore" class="danger">Restore / replace all</button><button id="cancelImport">Cancel</button></div></dialog><dialog id="viewer" aria-label="Book reader"><div class="reader-top"><button id="readerMenu" aria-expanded="false" aria-controls="readerDrawer">Contents & tools</button><button id="close">Close ×</button></div><div id="detail"></div></dialog>
+<dialog id="artDialog"><h2>Official illustration library</h2><p class="muted">Import approved images once, then use them on multiple entries or volume covers. Art stays in this browser's separate storage unless you explicitly publish it to the connected private archive. Export both lore and art backups.</p><div class="actions"><button id="artAdd" class="primary">Add images</button><button id="artPackImport">Import art pack</button><button id="artPackExport">Export art pack</button><button id="artClose">Close</button></div><input type="file" id="artMulti" accept="image/jpeg,image/png,image/webp" multiple hidden><input type="file" id="artPackFile" accept=".json,application/json" hidden><label>Search artwork<input id="artSearch" type="search" placeholder="Title or caption"></label><p id="artStatus" class="muted" role="status"></p><div id="artGrid" class="art-grid"></div></dialog><dialog id="editor"><form id="form"><h2 id="formTitle">New record</h2><label>Title <input name="title" required maxlength="160"></label><div class="two"><label>Collection<select name="category"></select></label><label>Canon status<select name="status"></select></label></div><div class="two"><label>Timeline<input name="timeline" value="Main" required maxlength="80"></label><label>Visibility<select name="visibility"><option>Restricted</option><option>Creator only</option><option>Public candidate</option></select></label></div><label>Chapter / subsection<input name="chapter" maxlength="120" placeholder="e.g. Cities of the Ashen Continent"></label><fieldset style="margin:12px 0"><legend>Also include in dedicated archives</legend><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveWarden" style="width:18px;height:18px"> Black Warden Archives</label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveReaper" style="width:18px;height:18px"> Ash Reaper Archives</label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveMercenary" style="width:18px;height:18px"> Independent Mercenary Companies</label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveCircuit" style="width:18px;height:18px"> The Circuit Chronicles</label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveDirectory" style="width:18px;height:18px"> The Ashmere Directory</label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="archiveFleet" style="width:18px;height:18px"> The Black Warden Fleet Compendium</label><p class="muted">For Circuit, Directory and Fleet records, use the numbered chapter name in Chapter / subsection.</p><label>Mercenary archive chapter<select name="mercenaryChapter"></select></label><p class="muted">Draft and Non-canon entries appear under Draft company concepts until their status changes. Select archive membership only for appropriate records.</p><label>Black Warden chapter<select name="wardenChapter"></select></label><label>Named personnel subsection<select name="wardenPersonnel"></select></label><p class="muted">Choose a dedicated Warden chapter independently of the main collection. Automatic uses the record category; personnel subsections appear in Named Personnel. Linked volumes share this record and its illustration. No duplicate copies.</p></fieldset><label>Aliases and tags (comma-separated)<input name="tags"></label><div class="two"><label>In-universe date / period<input name="date" placeholder="Year or exact calendar date, if known"></label><label>Source references<input name="sources" placeholder="Book, chapter, page, approved notes"></label></div><label>Summary<textarea name="summary"></textarea></label><label>Full lore / notes<textarea name="body" rows="8"></textarea></label><label>Approved illustration (optional JPEG, PNG or WebP, maximum 250 KB)<input id="artFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div id="artPreview"></div><button id="artRemove" type="button">Remove illustration</button><label>Illustration caption / source<input name="artCaption" maxlength="300"></label><label>Related records (select multiple if needed)<select name="links" multiple size="5"></select></label><label>Approval / continuity notes<textarea name="notes"></textarea></label><p class="muted">Status and visibility are editorial labels, not security controls. Approved records require at least one source reference.</p><div class="actions"><button type="submit" class="primary">Save record</button><button type="button" id="cancel">Cancel</button></div></form></dialog>
+<dialog id="sharedGitDialog"><h2>Shared Codex · Private GitHub</h2><p class="muted">Connect your own fine-grained GitHub token, limited to the private Ashfall-Master-Archive repository with Contents read/write. The token is kept in this page's memory only and cleared when you disconnect or reload. Never share it or enter it in chat. Use only a trusted device.</p><label>Private repository<input id="gitRepo" value="Nomad9212/Ashfall-Master-Archive" autocapitalize="none" spellcheck="false"></label><label>Fine-grained token<input id="gitToken" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></label><div class="actions"><button id="gitConnect" class="primary">Connect</button><button id="gitDisconnect" disabled>Disconnect</button></div><p id="gitStatus" role="status" aria-live="polite"></p><p class="muted">Load the shared revision before editing, then publish your changes. A stale revision is rejected. The local working copy and backups remain on this device. Only publish lore and artwork intended for all collaborators. Never place credentials in records.</p><div class="actions"><button id="gitPull" disabled>Load shared lore</button><button id="gitPush" disabled>Publish lore</button><button id="gitArtPull" disabled>Load shared artwork</button><button id="gitArtPush" disabled>Publish artwork</button><button id="gitArtRecovery">Export pre-load artwork backup</button><button id="gitClose">Close</button></div></dialog><dialog id="loreInboxDialog"><h2>Lore pack inbox</h2><p class="muted">When connected to Shared Codex, this inbox loads private archive packs. Otherwise it loads only public packs. Review before merging; nothing is automatically published.</p><p id="loreInboxStatus" role="status" aria-live="polite"></p><div id="loreInboxList"></div><div class="actions"><button id="loreInboxRefresh">Check for packs</button><button id="loreInboxClose">Close</button></div></dialog><dialog id="importDialog"><h2>Review import</h2><p id="importSummary"></p><div id="conflictList" class="pre"></div><p class="muted">Merge adds new records only. Update replaces lore text only for selected, unambiguous matches. Existing record IDs, artwork, visibility and links are retained. Revised approved entries require approval again. Restore replaces your entire local archive.</p><section id="updateReview" hidden><h3>Review existing records</h3><p class="muted">Nothing is selected automatically. Compare old and incoming text, then choose what to update. A recovery copy is saved before any update.</p><div class="actions"><button id="selectLonger">Select longer replacements</button><button id="clearUpdates">Clear selection</button></div><p id="updateCount" role="status"></p><div id="updateList"></div><p id="updateWarnings" class="muted"></p></section><div class="actions"><button id="merge" class="primary">Merge new records</button><button id="applyUpdates" disabled>Update selected records</button><button id="report">Export review report</button><button id="restore" class="danger">Restore / replace all</button><button id="cancelImport">Cancel</button></div></dialog><dialog id="viewer" aria-label="Book reader"><div class="reader-top"><button id="readerMenu" aria-expanded="false" aria-controls="readerDrawer">Contents & tools</button><button id="close">Close ×</button></div><div id="detail"></div></dialog>
 <script>
 'use strict';
 const categories=['Characters','Factions','Species','Locations','History','Culture','Technology','Magic and runes','Creatures','Economy','Religion','Languages','Literature','Other',"Fick's Field Guide","Dead Letter"];
@@ -438,6 +438,146 @@ $('foundryInbox').onclick=openFoundryInbox;
 
  // Repository lore-pack inbox. No private records are sent from the browser.
  let inboxPacks=[],inboxChecking=false,inboxOpening=false;
+
+ // Direct GitHub connection: no server, no persistent credential, no third-party scripts.
+ const sharedLimit=8*1024*1024;
+ let gitSession=null,gitBusy=false,gitRev={lore:undefined,art:undefined};
+ function gitUI(message){
+   if(message!==undefined)$('gitStatus').textContent=message;
+   const connected=!!gitSession;
+   $('gitConnect').disabled=gitBusy||inboxChecking||inboxOpening||connected;
+   $('gitDisconnect').disabled=gitBusy||inboxChecking||inboxOpening||!connected;
+   $('gitRepo').disabled=gitBusy||connected;$('gitToken').disabled=gitBusy||connected;
+   $('gitPull').disabled=gitBusy||!connected||readOnly;
+   $('gitPush').disabled=gitBusy||!connected||readOnly||gitRev.lore===undefined;
+   $('gitArtPull').disabled=gitBusy||!connected;
+   $('gitArtPush').disabled=gitBusy||!connected||gitRev.art===undefined;
+   $('sharedGit').textContent=connected?'Shared Codex · connected':'Shared Codex';
+ }
+ function validRepoName(s){return /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/Ashfall-Master-Archive$/i.test(s)}
+ function validRevision(s){return typeof s==='string'&&/^[a-f0-9]{40}$/.test(s)}
+ function encodeGitJSON(x){
+   const bytes=new TextEncoder().encode(JSON.stringify(x,null,2)+'\n');
+   if(bytes.length>sharedLimit)throw Error('This snapshot exceeds the 8 MiB shared-file limit. Keep a local backup; split storage is needed.');
+   let binary='';for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+   return btoa(binary);
+ }
+ function decodeGitJSON(b64){
+   if(typeof b64!=='string'||b64.length>12*1024*1024)throw Error('Unsupported shared file size.');
+   const b=atob(b64.replace(/\s/g,''));
+   if(b.length>sharedLimit)throw Error('Shared file exceeds 8 MiB.');
+   const bytes=Uint8Array.from(b,x=>x.charCodeAt(0));
+   return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+ }
+ async function gitRequest(session,path,method='GET',body,allow404=false){
+   if(!session||!validRepoName(session.repo))throw Error('Not connected.');
+   const url='https://api.github.com/repos/'+session.repo+path;
+   const r=await fetch(url,{method,redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Authorization:'Bearer '+session.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+   if(r.status===404&&allow404)return null;
+   if(r.status===409||r.status===422)throw Error('GitHub rejected the write or the revision changed. Reload and reconcile first.');
+   if(!r.ok)throw Error('GitHub request failed (HTTP '+r.status+'). Check token scope, expiration and repository permissions.');
+   return r.json();
+ }
+ async function verifyGitRepo(session){
+   const repo=await gitRequest(session,'');
+   if(repo.private!==true||String(repo.full_name).toLowerCase()!==session.repo.toLowerCase()||repo.default_branch!=='main')throw Error('The destination must be the selected private archive with a main branch.');
+   return repo;
+ }
+ async function gitFile(session,name,optional=false){
+   const meta=await gitRequest(session,'/contents/'+name+'?ref=main','GET',undefined,optional);
+   if(!meta)return null;
+   if(meta.type!=='file'||!validRevision(meta.sha)||!Number.isInteger(meta.size)||meta.size<0||meta.size>sharedLimit)throw Error('Unsupported archive file.');
+   const blob=meta.encoding==='base64'?meta:await gitRequest(session,'/git/blobs/'+meta.sha);
+   if(blob.encoding!=='base64')throw Error('Unsupported GitHub encoding.');
+   return {revision:meta.sha,data:decodeGitJSON(blob.content)};
+ }
+ const gitPaths={lore:'archive/library.json',art:'archive/artwork.json'};
+ async function gitReadKind(kind,session){
+   await verifyGitRepo(session);
+   const marker=await gitFile(session,'archive/index.json');
+   if(marker.data.archiveVersion!==1)throw Error('Unsupported archive manifest.');
+   return gitFile(session,gitPaths[kind],true);
+ }
+ function gitResetInbox(){inboxPacks=[];renderLoreInbox();$('loreInboxStatus').textContent='Check for available packs.';}
+ $('sharedGit').onclick=()=>{$('sharedGitDialog').showModal();gitUI(gitSession?'Connected to '+gitSession.repo+'.':'Connect to load your shared archive. Your local library is unchanged.');};
+ $('gitClose').onclick=()=>{if(!gitBusy)$('sharedGitDialog').close()};
+ $('sharedGitDialog').addEventListener('cancel',e=>{if(gitBusy)e.preventDefault()});
+ $('gitConnect').onclick=async()=>{
+   if(gitBusy||gitSession||inboxChecking||inboxOpening)return;
+   const repo=$('gitRepo').value.trim(),token=$('gitToken').value.trim();$('gitToken').value='';
+   if(!validRepoName(repo)||!/^github_pat_[A-Za-z0-9_]+$/.test(token)){gitUI('Use a fine-grained token for Ashfall-Master-Archive only. Classic tokens are not accepted.');return}
+   gitBusy=true;gitUI('Checking private repository access…');
+   try{
+     const candidate={repo,token};await verifyGitRepo(candidate);const marker=await gitFile(candidate,'archive/index.json');
+     if(marker.data.archiveVersion!==1)throw Error('Archive is not initialized for Shared Codex.');
+     gitSession=candidate;gitRev={lore:undefined,art:undefined};gitResetInbox();gitUI('Connected to '+repo+'. Load the shared revision before publishing.');
+   }catch(e){gitUI('Connection failed: '+e.message)}
+   finally{gitBusy=false;gitUI()}
+ };
+ $('gitDisconnect').onclick=()=>{if(gitBusy||inboxChecking||inboxOpening)return;gitSession=null;gitRev={lore:undefined,art:undefined};$('gitToken').value='';gitResetInbox();gitUI('Disconnected. Local lore and artwork remain on this device.');};
+ async function artRecovery(mode,pack){
+   const db=await recoveryDB();
+   try{return await new Promise((resolve,reject)=>{const tx=db.transaction('snapshots',mode==='write'?'readwrite':'readonly'),store=tx.objectStore('snapshots');let result;const q=mode==='write'?store.put(pack,'latest-art'):store.get('latest-art');q.onsuccess=()=>{result=q.result};tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(tx.error||Error('Artwork recovery failed.'));tx.onerror=()=>reject(tx.error||Error('Artwork recovery failed.'))})}
+   finally{db.close()}
+ }
+ $('gitArtRecovery').onclick=async()=>{try{const pack=await artRecovery('read');if(!pack)return alert('No pre-load artwork backup exists.');downloadJSON(pack,'ashfall-art-before-shared-load.json')}catch(e){alert('Recovery export failed: '+e.message)}};
+ async function gitPull(kind){
+   if(gitBusy||!gitSession||updateBusy||$('importDialog').open||inboxOpening||inboxChecking)return;
+   if(kind==='art'&&(!artReady||artWriting))return gitUI('Artwork storage is not ready.');
+   if(kind==='lore'&&readOnly)return;
+   gitBusy=true;gitUI('Loading shared '+kind+'…');
+   const base=kind==='lore'?records:artState,raw=localStorage.getItem(key),session=gitSession;
+   const unchanged=()=>kind==='lore'?records===base&&localStorage.getItem(key)===raw:artState===base&&!artWriting;
+   try{
+     const f=await gitReadKind(kind,session);
+     if(!unchanged())throw Error('The local copy changed while loading. Retry.');
+     if(!f){gitRev[kind]=null;gitUI('No shared '+kind+' exists yet. You can publish your current local '+kind+' to initialize it.');return}
+     const next=kind==='lore'?parseBackup(JSON.stringify(f.data)):validateArtPack(f.data);
+     if(JSON.stringify(base)!==JSON.stringify(next)){
+       const count=kind==='lore'?base.length:base.assets.length;
+       if(count&&!confirm('Load shared '+kind+' in place of the local copy? A local recovery backup will be saved first. Unsynced edits will not be merged automatically.')){gitUI('Load canceled. Local copy unchanged.');return}
+       if(count){
+         const snapshot=kind==='lore'?{schemaVersion:1,exportedAt:new Date().toISOString(),records:base}:{artSchemaVersion:1,exportedAt:new Date().toISOString(),...base};
+         if(kind==='lore')await storeRecovery(snapshot);else await artRecovery('write',snapshot);
+       }
+       if(!unchanged())throw Error('Local copy changed during recovery. Retry.');
+       if(kind==='lore'){if(!save(next))throw Error('Local save failed.');category='';allOpen=false;coverSelection=null;resetLibraryFilters();render()}
+       else if(!await writeArt(next,'Shared artwork loaded.'))throw Error('Artwork save failed.');
+     }
+     gitRev[kind]=f.revision;gitUI('Shared '+kind+' loaded. You may now edit and publish.');
+   }catch(e){gitUI('Load stopped: '+e.message)}
+   finally{gitBusy=false;gitUI()}
+ }
+ async function gitPush(kind){
+   if(gitBusy||!gitSession||gitRev[kind]===undefined||inboxOpening||inboxChecking||updateBusy||$('importDialog').open)return;
+   if(kind==='art'&&(!artReady||artWriting))return gitUI('Artwork storage is not ready.');
+   if(kind==='lore'&&readOnly)return;
+   const session=gitSession,expected=gitRev[kind];
+   let pack,encoded;
+   try{
+     if(kind==='lore'){
+       const raw=localStorage.getItem(key);
+       if(!raw||JSON.stringify(parseBackup(raw))!==JSON.stringify(records))throw Error('Local lore is not saved or changed in another tab.');
+       if(!records.length)throw Error('An empty library cannot replace shared lore.');
+       pack={schemaVersion:1,exportedAt:new Date().toISOString(),records};parseBackup(JSON.stringify(pack));
+     }else{const stored=await dbRead(artDB);if(JSON.stringify(stored)!==JSON.stringify(artState))throw Error('Artwork changed in another tab. Reload first.');pack={artSchemaVersion:1,exportedAt:new Date().toISOString(),...artState};validateArtPack(pack)}
+     encoded=encodeGitJSON(pack);
+   }catch(e){gitUI('Publish stopped: '+e.message);return}
+   if(gitBusy||session!==gitSession||expected!==gitRev[kind])return;
+   if(!confirm('Publish this entire '+kind+' snapshot to '+session.repo+'? All repository collaborators can see it. Previous versions remain in Git history.'))return;
+   gitBusy=true;gitUI('Publishing '+kind+'…');
+   try{
+     const current=await gitReadKind(kind,session);
+     if((current?.revision??null)!==expected)throw Error('Another creator changed the shared snapshot. Load and reconcile before publishing.');
+     const result=await gitRequest(session,'/contents/'+gitPaths[kind],'PUT',{message:'Codex: publish '+kind+' '+new Date().toISOString(),content:encoded,branch:'main',...(expected?{sha:expected}:{})});
+     if(!validRevision(result.content?.sha))throw Error('Write result could not be verified. Reload the shared revision.');
+     gitRev[kind]=result.content.sha;gitUI('Published '+kind+' to the private archive. Other creators can load it.');
+   }catch(e){gitUI('Publish stopped: '+e.message)}
+   finally{gitBusy=false;gitUI()}
+ }
+ $('gitPull').onclick=()=>gitPull('lore');$('gitPush').onclick=()=>gitPush('lore');
+ $('gitArtPull').onclick=()=>gitPull('art');$('gitArtPush').onclick=()=>gitPush('art');
+
  function validateInbox(x){
    if(!x||x.inboxVersion!==1||!Array.isArray(x.packs)||x.packs.length>500)throw Error('Invalid inbox manifest.');
    const ids=new Set();
@@ -448,6 +588,7 @@ $('foundryInbox').onclick=openFoundryInbox;
    return x.packs;
  }
  async function inboxJSON(path,limit){
+   if(gitSession){const session=gitSession;await verifyGitRepo(session);const f=await gitFile(session,path);if(new Blob([JSON.stringify(f.data)]).size>limit)throw Error('Inbox file exceeds size limit.');return f.data;}
    const response=await fetch(new URL(path,location.href),{cache:'no-store',credentials:'same-origin',redirect:'error'});
    if(!response.ok)throw Error('Could not load inbox file (HTTP '+response.status+').');
    const length=Number(response.headers.get('content-length'));
@@ -459,27 +600,27 @@ $('foundryInbox').onclick=openFoundryInbox;
  function renderLoreInbox(){
    const list=$('loreInboxList');list.replaceChildren();
    $('loreInbox').textContent='Lore pack inbox'+(inboxPacks.length?' ('+inboxPacks.length+')':'');
-   $('loreInboxRefresh').disabled=inboxChecking||inboxOpening;
+   $('loreInboxRefresh').disabled=inboxChecking||inboxOpening;gitUI();
    for(const p of inboxPacks){
      const row=el('article');row.append(el('h3',p.title),el('p',p.recordCount+' records · '+p.id,'muted'));
      const b=button('Review pack',()=>openInboxPack(p),'primary');b.disabled=inboxChecking||inboxOpening;row.append(b);list.append(row);
    }
  }
  async function checkLoreInbox(){
-   if(inboxChecking||inboxOpening)return;
+   if(inboxChecking||inboxOpening||gitBusy)return;
    inboxChecking=true;$('loreInboxStatus').textContent='Checking for packs…';renderLoreInbox();
    try{inboxPacks=validateInbox(await inboxJSON('lore-packs/index.json',256*1024));$('loreInboxStatus').textContent=inboxPacks.length?inboxPacks.length+' published packs available. Existing records are never silently replaced.':'No packs are waiting in the published inbox.';}
    catch(e){$('loreInboxStatus').textContent='Inbox unavailable: '+e.message+'. Local lore is unchanged.';}
    finally{inboxChecking=false;renderLoreInbox();}
  }
  async function openInboxPack(p){
-   if(inboxOpening||inboxChecking||updateBusy||$('importDialog').open)return;
+   if(inboxOpening||inboxChecking||gitBusy||updateBusy||$('importDialog').open)return;
    inboxOpening=true;renderLoreInbox();$('loreInboxStatus').textContent='Loading '+p.title+'…';
    try{
      const data=await inboxJSON('lore-packs/'+p.id+'.json',10*1024*1024);
      const incoming=parseBackup(JSON.stringify(data));
      if(incoming.length!==p.recordCount)throw Error('Pack record count does not match its manifest.');
-     if(incoming.some(r=>r.visibility!=='Public candidate'))throw Error('This public inbox does not accept creator-only or restricted lore.');
+     if(!gitSession&&incoming.some(r=>r.visibility!=='Public candidate'))throw Error('This public inbox does not accept creator-only or restricted lore.');
      if(!$('loreInboxDialog').open)return;
      $('loreInboxDialog').close();reviewLoreImport(incoming);
      loreInboxReview=true;$('restore').hidden=true;
